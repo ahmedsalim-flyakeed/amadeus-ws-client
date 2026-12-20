@@ -47,7 +47,7 @@ class Request extends AbstractOfferRequest
                 );
                 if ($selectedAlaCarteOfferItem = $selectedOfferItem->selectedAlaCarteOfferItem) {
                     $result->setSelectedAlaCarteOfferItem(
-                        new SelectedAlaCarteOfferItem($selectedAlaCarteOfferItem->quantity)
+                        new SelectedAlaCarteOfferItem($selectedAlaCarteOfferItem->quantity),
                     );
                 }
                 if ($selectedSeat = $selectedOfferItem->selectedSeat) {

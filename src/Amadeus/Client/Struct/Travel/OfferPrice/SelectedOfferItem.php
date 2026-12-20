@@ -21,10 +21,6 @@ class SelectedOfferItem
     public $PaxRefID;
 
     /**
-     * Property name must match the XSD element exactly (capital "L"):
-     * SoapClient matches property names case-sensitively and silently
-     * drops anything that does not match.
-     *
      * @var SelectedAlaCarteOfferItem|null
      */
     public $SelectedALaCarteOfferItem = null;
