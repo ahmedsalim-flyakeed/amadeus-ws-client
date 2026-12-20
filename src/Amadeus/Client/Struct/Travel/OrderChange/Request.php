@@ -50,19 +50,15 @@ class Request
         }
 
         if ($updateOrderItem) {
-            // SelectedOffer is maxOccurs=unbounded in the XSD: an order change may
-            // add several A-La-Carte offers at once (e.g. a seat offer from
-            // Travel_SeatAvailability and a service offer from Travel_ServiceList).
             $offers = is_array($updateOrderItem->offer) ? $updateOrderItem->offer : [$updateOrderItem->offer];
 
             $selectedOffers = array_map(
                 static function (RequestOptions\Travel\SelectedOffer $offer) {
                     $selectedOfferItems = array_map(
                         static function (RequestOptions\Travel\SelectedOfferItem $item) {
-                            // PaxRefID is maxOccurs=unbounded in the XSD
                             $selectedOfferItem = new SelectedOfferItem(
                                 $item->offerItemRefId,
-                                is_array($item->paxRefId) ? array_values($item->paxRefId) : [$item->paxRefId]
+                                is_array($item->paxRefId) ? array_values($item->paxRefId) : [$item->paxRefId],
                             );
 
                             $alaCarte = $item->selectedAlaCarteOfferItem;
@@ -71,35 +67,35 @@ class Request
                             }
                             if ($alaCarte) {
                                 $selectedOfferItem->setSelectedAlaCarteOfferItem(
-                                    new SelectedAlaCarteOfferItem($alaCarte->quantity)
+                                    new SelectedAlaCarteOfferItem($alaCarte->quantity),
                                 );
                             }
 
                             if ($selectedSeat = $item->selectedSeat) {
                                 $selectedOfferItem->setSelectedSeat(
-                                    new SelectedSeat($selectedSeat->rowNumber, $selectedSeat->column)
+                                    new SelectedSeat($selectedSeat->rowNumber, $selectedSeat->column),
                                 );
                             }
 
                             return $selectedOfferItem;
                         },
-                        $offer->selectedOfferItems
+                        $offer->selectedOfferItems,
                     );
 
                     return new SelectedOffer(
                         $offer->offerRefID,
                         $offer->ownerCode,
                         $offer->shoppingResponseRefID,
-                        $selectedOfferItems
+                        $selectedOfferItems,
                     );
                 },
-                $offers
+                $offers,
             );
 
             $this->ChangeOrder->setUpdateOrderItem(
                 new UpdateOrderItem(
-                    new AcceptOffer($selectedOffers)
-                )
+                    new AcceptOffer($selectedOffers),
+                ),
             );
         }
 
