@@ -36,13 +36,11 @@ abstract class AbstractOfferRequest
     {
         $requestSelectedOffer = $requestPricedOffer->selectedOffer;
 
-        // SelectedOffer is maxOccurs="unbounded": accept an array of offers
-        // while keeping the single-offer shape for backwards compatibility.
         if (is_array($requestSelectedOffer)) {
             return new PricedOffer(
                 array_map(function (TravelRequest\SelectedOffer $selectedOffer) {
                     return $this->makeSelectedOffer($selectedOffer);
-                }, array_values($requestSelectedOffer))
+                }, array_values($requestSelectedOffer)),
             );
         }
 

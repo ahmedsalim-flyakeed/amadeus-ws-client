@@ -11,9 +11,6 @@ namespace Amadeus\Client\Struct\Travel;
 class PricedOffer
 {
     /**
-     * SelectedOffer is maxOccurs="unbounded" in the schema: an array is
-     * serialized by SoapClient as repeated <SelectedOffer> elements.
-     *
      * @var AbstractSelectedOffer|AbstractSelectedOffer[]
      */
     public $SelectedOffer;
@@ -32,7 +29,7 @@ class PricedOffer
         foreach ($offers as $offer) {
             if (!$offer instanceof AbstractSelectedOffer) {
                 throw new \InvalidArgumentException(
-                    'PricedOffer expects AbstractSelectedOffer or an array of AbstractSelectedOffer'
+                    'PricedOffer expects AbstractSelectedOffer or an array of AbstractSelectedOffer',
                 );
             }
         }
