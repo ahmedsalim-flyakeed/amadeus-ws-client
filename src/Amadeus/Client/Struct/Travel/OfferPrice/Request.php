@@ -33,7 +33,7 @@ class Request extends AbstractOfferRequest
     public function __construct(
         array $requestDataLists,
         TravelRequest\PricedOffer $requestPricedOffer,
-        ?TravelRequest\ShoppingCriteria $requestShoppingCriteria = null
+        ?TravelRequest\ShoppingCriteria $requestShoppingCriteria = null,
     ) {
         $this->loadDataLists($requestDataLists);
         $this->PricedOffer = $this->makePricedOffer($requestPricedOffer);

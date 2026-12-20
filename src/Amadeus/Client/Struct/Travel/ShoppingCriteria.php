@@ -40,27 +40,27 @@ class ShoppingCriteria
         if ($options->marginCriteria !== null) {
             $this->MarginCriteria = new MarginCriteria(
                 $options->marginCriteria->csxId,
-                $options->marginCriteria->modelId
+                $options->marginCriteria->modelId,
             );
         }
 
         if ($options->existingOrderCriteria !== null) {
             $this->ExistingOrderCriteria = new ExistingOrderCriteria(
                 $options->existingOrderCriteria->paxRefId,
-                $options->existingOrderCriteria->orderId
+                $options->existingOrderCriteria->orderId,
             );
         }
 
         if ($options->farePreferences !== null) {
             $this->FarePreferences = new FarePreferences(
-                $options->farePreferences->preferencesContext
+                $options->farePreferences->preferencesContext,
             );
         }
 
         if ($options->paymentCardCriteria !== null) {
             $this->PaymentCardCriteria = new PaymentCardCriteria(
                 $options->paymentCardCriteria->cardTypeCode,
-                $options->paymentCardCriteria->issuerIdentificationNumber
+                $options->paymentCardCriteria->issuerIdentificationNumber,
             );
         }
     }

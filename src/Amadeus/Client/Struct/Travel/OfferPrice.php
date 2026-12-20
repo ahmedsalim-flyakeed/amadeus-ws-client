@@ -29,7 +29,7 @@ class OfferPrice extends BaseWsMessage
         $this->Request = new OfferPrice\Request(
             $options->dataLists,
             $options->pricedOffer,
-            $options->shoppingCriteria
+            $options->shoppingCriteria,
         );
     }
 }
