@@ -92,7 +92,7 @@ class Pax
                 $pax->phoneNumber,
                 $pax->phoneLabel,
                 $pax->email,
-                $pax->emailLabel
+                $pax->emailLabel,
             );
         }
 
@@ -101,7 +101,7 @@ class Pax
                 static function (RequestIdentityDoc $doc) {
                     return new IdentityDoc($doc);
                 },
-                $pax->identityDocs
+                $pax->identityDocs,
             );
         }
 
@@ -111,7 +111,7 @@ class Pax
                 $pax->titleName,
                 $pax->givenName,
                 $pax->surname,
-                $pax->birthdate
+                $pax->birthdate,
             );
         }
 
@@ -120,7 +120,7 @@ class Pax
                 static function (RequestLoyaltyProgramAccount $account) {
                     return new LoyaltyProgramAccount($account);
                 },
-                $pax->loyaltyProgramAccounts
+                $pax->loyaltyProgramAccounts,
             );
         }
     }

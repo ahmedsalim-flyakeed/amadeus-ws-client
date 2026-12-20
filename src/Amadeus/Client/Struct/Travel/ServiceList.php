@@ -54,8 +54,8 @@ class ServiceList extends BaseWsMessage
                 new Offer(
                     $offerId,
                     $ownerCode,
-                    $offerItems
-                )
+                    $offerItems,
+                ),
             );
         } else {
             throw new \InvalidArgumentException('Invalid combination of arguments at TravelServiceListOptions');
@@ -70,9 +70,9 @@ class ServiceList extends BaseWsMessage
                         static function (RequestPax $pax) {
                             return new Pax($pax);
                         },
-                        $options->paxs
-                    )
-                )
+                        $options->paxs,
+                    ),
+                ),
             );
         }
 
@@ -102,23 +102,23 @@ class ServiceList extends BaseWsMessage
                     $offerItems[] = new OfferItem(
                         $item->offerItemId,
                         $item->ownerCode,
-                        $services
+                        $services,
                     );
                 } elseif (is_array($item)) {
                     $services = $this->createServices(
-                        $item['services'] ?? $item['serviceIds'] ?? $item['serviceId'] ?? $item['serviceID'] ?? $options->serviceId ?? null
+                        $item['services'] ?? $item['serviceIds'] ?? $item['serviceId'] ?? $item['serviceID'] ?? $options->serviceId ?? null,
                     );
                     $offerItems[] = new OfferItem(
                         $item['offerItemId'] ?? $item['offerItemID'] ?? null,
                         $item['ownerCode'] ?? null,
-                        $services
+                        $services,
                     );
                 } elseif (is_string($item)) {
                     $services = $this->createServices($options->serviceId ?? null);
                     $offerItems[] = new OfferItem(
                         $item,
                         null,
-                        $services
+                        $services,
                     );
                 }
             }
@@ -127,7 +127,7 @@ class ServiceList extends BaseWsMessage
             $offerItems[] = new OfferItem(
                 $options->offerItemId,
                 $options->ownerCode,
-                $services
+                $services,
             );
         }
 
