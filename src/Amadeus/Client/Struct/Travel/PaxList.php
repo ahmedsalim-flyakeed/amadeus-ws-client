@@ -64,7 +64,7 @@ class PaxList
                 $individual,
                 $contactInfo,
                 $requestPax->paxRefId,
-                $identityDocs
+                $identityDocs,
             );
         }, $requestPaxList->pax);
     }

@@ -68,7 +68,7 @@ class Pax
         $individual,
         $contactInfo,
         $paxRefID = null,
-        $identityDocs = null
+        $identityDocs = null,
     ) {
         $this->PaxID = $paxId;
         $this->PTC = $ptc;
