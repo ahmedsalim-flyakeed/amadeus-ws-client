@@ -31,9 +31,6 @@ class Request
     public $Order;
 
     /**
-     * Payment for the added items when the order is already paid / ticketed
-     * ("Cross sell post issuance - instant payment").
-     *
      * @var PaymentInfo|null
      */
     public $PaymentInfo;
@@ -50,7 +47,7 @@ class Request
         $updateOrderItem,
         array $dataLists,
         Order $order,
-        $paymentInfo = null
+        $paymentInfo = null,
     ) {
         $this->ChangeOrder = new ChangeOrder();
 

@@ -10,9 +10,6 @@ use Amadeus\Client\Struct\Travel\OrderPay\SecurePaymentVersion2;
 
 /**
  * Travel_OrderChange Request/PaymentInfo (PaymentInfoType of AMA_TravelOrderChangeRQ).
- *
- * Unlike Travel_OrderPay, the payer goes into ContactInfo (there is no PayerContactInfo)
- * and the card holder address is a ContactInfoType (PostalAddress).
  */
 class PaymentInfo
 {
@@ -56,8 +53,8 @@ class PaymentInfo
                     $options->seriesCode,
                     $options->cardHolderName,
                     $options->expirationDate,
-                    $options->cardHolderAddress
-                )
+                    $options->cardHolderAddress,
+                ),
             );
 
             if (!empty($options->paymentTrxChannelCode)) {
@@ -68,7 +65,7 @@ class PaymentInfo
                 $paymentInfo->ContactInfo = new ContactInfo(
                     $options->payerFirstName,
                     $options->payerLastName,
-                    $options->payerEmail
+                    $options->payerEmail,
                 );
             }
         } else {
