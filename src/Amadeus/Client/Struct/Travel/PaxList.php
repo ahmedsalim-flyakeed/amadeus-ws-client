@@ -35,7 +35,7 @@ class PaxList
                     $requestPax->firstName,
                     $requestPax->lastName,
                     $requestPax->genderCode,
-                    $requestPax->title
+                    $requestPax->title,
                 );
             }
 
