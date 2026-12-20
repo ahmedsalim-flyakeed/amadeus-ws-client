@@ -59,9 +59,9 @@ class SeatAvailability extends BaseWsMessage
                         static function (RequestPax $pax) {
                             return new Pax($pax);
                         },
-                        $options->paxs
-                    )
-                )
+                        $options->paxs,
+                    ),
+                ),
             );
         }
     }
