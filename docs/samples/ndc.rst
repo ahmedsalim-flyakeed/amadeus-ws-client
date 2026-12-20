@@ -95,6 +95,26 @@ Very similar to Travel_OfferPrice but with small differences:
 
     $response = $client->travelOrderCreate($opt);
 
+Contact labels
+==============
+
+The phone and email labels (``LabelText``) default to ``Home`` and ``HOME``. Set ``phoneLabel`` / ``emailLabel`` to change them:
+
+.. code-block:: php
+
+    use Amadeus\Client\RequestOptions\Travel as RequestOptions;
+
+    new RequestOptions\Pax([
+        'paxId' => 'T1',
+        'ptc' => 'ADT',
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+        'phoneNumber' => '5552225555',
+        'phoneLabel' => 'Mobile',
+        'email' => 'example@test.com',
+        'emailLabel' => 'WORK',
+    ]);
+
 
 --------------------
 Travel_OrderRetrieve

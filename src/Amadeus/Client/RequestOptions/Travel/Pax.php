@@ -42,9 +42,7 @@ class Pax extends LoadParamsFromArray
     public $phoneNumber;
 
     /**
-     * Phone label / differentiator (e.g. Home, Work, Mobile). Optional; when null
-     * the Phone struct falls back to its default label. Carriers like IndiGo (6E)
-     * and Saudia (SV) use 'Mobile'.
+     * Phone label (e.g. Home, Work, Mobile). Defaults to Home.
      *
      * @var string|null
      */
@@ -54,6 +52,13 @@ class Pax extends LoadParamsFromArray
      * @var string
      */
     public $email;
+
+    /**
+     * Email address label (e.g. HOME, WORK). Defaults to HOME.
+     *
+     * @var string|null
+     */
+    public $emailLabel;
 
     /**
      * @var bool

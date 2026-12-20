@@ -13,13 +13,20 @@ class EmailAddress
     /**
      * @var string
      */
+    public $LabelText;
+
+    /**
+     * @var string
+     */
     public $EmailAddressText;
 
     /**
+     * @param string $labelText
      * @param string $emailAddressText
      */
-    public function __construct($emailAddressText)
+    public function __construct($labelText, $emailAddressText)
     {
+        $this->LabelText = $labelText;
         $this->EmailAddressText = $emailAddressText;
     }
 }

@@ -90,7 +90,7 @@ class OrderCreateTest extends BaseTestCase
         $this->assertEquals('5552225555', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->Phone->PhoneNumber);
         $this->assertEquals('example@test.com', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress->EmailAddressText);
         $this->assertEquals('Home', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->Phone->LabelText);
-        $this->assertObjectNotHasProperty('LabelText', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress);
+        $this->assertEquals('HOME', $message->Request->DataLists->PaxList->Pax[0]->ContactInfo->EmailAddress->LabelText);
         $this->assertTrue($message->Request->DataLists->PaxList->Pax[0]->ContactInfo->ContactRefusedInd);
 
         $this->assertEquals('ShopRef1', $message->Request->CreateOrder->SelectedOffer->ShoppingResponseRefID);
@@ -99,5 +99,51 @@ class OrderCreateTest extends BaseTestCase
         $this->assertEquals('OfferRef1', $message->Request->CreateOrder->SelectedOffer->OfferID);
         $this->assertEquals('ItemRef1', $message->Request->CreateOrder->SelectedOffer->SelectedOfferItem[0]->OfferItemID);
         $this->assertEquals(['T1'], $message->Request->CreateOrder->SelectedOffer->SelectedOfferItem[0]->PaxRefID);
+    }
+
+    public function testCanMakeOrderCreateWithContactLabels()
+    {
+        $opt = new TravelOrderCreateOptions([
+            'dataLists' => [
+                new RequestOptions\DataList([
+                    'paxList' => new RequestOptions\PaxList([
+                        'pax' => [
+                            new RequestOptions\Pax([
+                                'paxId' => 'T1',
+                                'ptc' => 'ADT',
+                                'firstName' => 'John',
+                                'lastName' => 'Doe',
+                                'phoneNumber' => '5552225555',
+                                'phoneLabel' => 'Mobile',
+                                'email' => 'example@test.com',
+                                'emailLabel' => 'WORK',
+                            ]),
+                        ],
+                    ]),
+                ]),
+            ],
+            'pricedOffer' => new RequestOptions\PricedOffer([
+                'selectedOffer' => new RequestOptions\SelectedOffer([
+                    'offerRefID' => 'OfferRef1',
+                    'ownerCode' => 'AA',
+                    'shoppingResponseRefID' => 'ShopRef1',
+                    'selectedOfferItems' => [
+                        new RequestOptions\SelectedOfferItem([
+                            'offerItemRefId' => 'ItemRef1',
+                            'paxRefId' => ['T1'],
+                        ]),
+                    ],
+                ]),
+            ]),
+        ]);
+
+        $message = new OrderCreate($opt);
+
+        $contactInfo = $message->Request->DataLists->PaxList->Pax[0]->ContactInfo;
+
+        $this->assertEquals('Mobile', $contactInfo->Phone->LabelText);
+        $this->assertEquals('5552225555', $contactInfo->Phone->PhoneNumber);
+        $this->assertEquals('WORK', $contactInfo->EmailAddress->LabelText);
+        $this->assertEquals('example@test.com', $contactInfo->EmailAddress->EmailAddressText);
     }
 }
